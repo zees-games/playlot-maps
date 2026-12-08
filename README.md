@@ -2,6 +2,24 @@
 
 Custom sandbox maps for [Playlot](https://github.com/zees-games/game-playlot), as JSON documents: boxes, a spawn, and the places a player is not meant to reach. Playlot loads them as custom maps.
 
+## Download / Getting started
+
+This is a content pack for a GameSpice game, not a standalone download. Install [Godot 4.7](https://godotengine.org/download), then let [gs-bootstrap](https://github.com/gamespice-platform/bootstrap) clone the game and link this pack into it:
+
+```bash
+git clone https://github.com/gamespice-platform/bootstrap.git
+cd gs-bootstrap
+./bootstrap.sh
+```
+
+A ready-to-play bundle is not available yet; it is planned with the games' next release.
+
+## What's in it
+
+| What | Count | Which |
+| --- | --- | --- |
+| Maps (`provides.json`) | 28 |  |
+
 ## Using it
 
 The game picks the maps up through a link (`maps/custom` in the game, made by gs-bootstrap) or, when delivered as a pack, through the game's `dependencies`. To change one of our own maps, edit `tools/build_maps.py` and run it. The format is defined and validated by the game's `maps/pg_data.gd`. See `docs/maps.md` and `docs/building.md` here for details.
