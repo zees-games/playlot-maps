@@ -6,3 +6,5 @@ __pycache__/
 maps/*_orig.json
 maps/world/*_orig/
 /.stores/
+# the editor writes these beside the textures when game-playlot opens the maps (via its maps/custom link), so they name maps/custom/... and are stale in this repo; the release imports the repo itself and makes its own (tracked, they left 1889 imported outputs missing: v0.1.8, v0.1.9 red)
+*.import
