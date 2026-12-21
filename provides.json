@@ -10,6 +10,20 @@
     "entries": [
         {
             "kind": "map",
+            "id": "pgc_bowl",
+            "name": "Fling Bowl",
+            "scene": "maps/pgc_bowl.json",
+            "map_kind": "sandbox"
+        },
+        {
+            "kind": "map",
+            "id": "pgc_canyon",
+            "name": "Canyon",
+            "scene": "maps/pgc_canyon.json",
+            "map_kind": "sandbox"
+        },
+        {
+            "kind": "map",
             "id": "pgc_asheville",
             "name": "Asheville",
             "scene": "maps/pgc_asheville.json",
@@ -34,20 +48,6 @@
             "id": "pgc_boreas",
             "name": "Boreas",
             "scene": "maps/pgc_boreas.json",
-            "map_kind": "sandbox"
-        },
-        {
-            "kind": "map",
-            "id": "pgc_bowl",
-            "name": "Fling Bowl",
-            "scene": "maps/pgc_bowl.json",
-            "map_kind": "sandbox"
-        },
-        {
-            "kind": "map",
-            "id": "pgc_canyon",
-            "name": "Canyon",
-            "scene": "maps/pgc_canyon.json",
             "map_kind": "sandbox"
         },
         {
