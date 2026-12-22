@@ -1295,7 +1295,9 @@ def bowl(facet_extra=2.0):
     for k in range(sides):
         yaw = 2.0 * math.pi * k / sides
         width = 2.0 * outer * math.tan(half) + 0.1
-        boxes.append(_yawed(yaw, rim_r, outer, width, -1.0, h, "platform", "concrete"))
+        # A warm stone grey: the stock lavender "platform" washed out to the facets' cream in
+        # the sun, so the drop's edge did not read from the walkway.
+        boxes.append(_yawed(yaw, rim_r, outer, width, -1.0, h, "#8f877a", "concrete"))
         boxes.append(_yawed(yaw, outer - 1.0, outer, width, h, h + 1.5, "#c25b4a", "concrete"))
         c = (math.sin(yaw) * (outer - 0.5), math.cos(yaw) * (outer - 0.5))
         reach = width / 2.0 + 0.5
