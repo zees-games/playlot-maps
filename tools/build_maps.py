@@ -1132,7 +1132,12 @@ def harbour():
     # The quay, 4 m over the basin floor, along the south; the basin is everything north of
     # z 10, filled with water to 0.6 m under the quay. A mole runs out from the quay's east end
     # to the lighthouse platform.
-    boxes.append(box((0, -2, 55), (size, 4, 90), QUAY, material="concrete"))
+    boxes.append(box((0, -2.15, 55), (size, 3.7, 90), QUAY, material="concrete"))
+    # Its top 0.3 m (under a step, for the slot survey) in strips that meet edge to edge, so the
+    # paint has no lip: a yellow coping on the water's edge and a road for the buggies with its centre line.
+    for z0, z1, colour in ((10.0, 11.0, "#d4a017"), (11.0, 55.0, QUAY), (55.0, 59.85, "#565a61"),
+                           (59.85, 60.15, "#e8e2d0"), (60.15, 65.0, "#565a61"), (65.0, 100.0, QUAY)):
+        boxes.append(box((0, -0.15, (z0 + z1) / 2.0), (size, 0.3, z1 - z0), colour, material="concrete"))
     boxes.append(box((80, -2, -29), (8, 4, 78), QUAY, material="rock"))
     lx, lz = 80.0, -80.0
     boxes.append(box((lx, -2, lz), (24, 4, 24), QUAY, material="rock"))
@@ -1236,6 +1241,16 @@ def harbour():
     wires.append(wire(n + 1, "pressed", n, "toggle"))
     wires.append(wire(n + 2, "pressed", n, "toggle"))
     declared.append({"min": [-76.0, 4.0, 35.5], "max": [-64.0, 5.0, 44.5], "why": "the office roof"})
+
+    # Two warehouses backed onto the south wall, open to the quay, with cargo inside: the wall's
+    # inner face is at z 99, and their roofs stay well under its top.
+    for sx, brick in ((-34.0, "#9c5b45"), (34.0, "#4f6d7a")):
+        shed, _door, _yaw, _in = building(sx, 93.0, 24.0, 12.0, 3.5, "s", brick, door_w=6.0, door_h=3.0,
+                                          material="concrete", windows=("s", "e", "w"), roof_material="metal")
+        boxes += shed
+        declared.append({"min": [sx - 12.0, 3.5, 87.0], "max": [sx + 12.0, 4.5, 99.0], "why": "a warehouse roof"})
+        for k in range(3):
+            props.append(prop("crate_large", sx - 7.0 + k * 2.4, 0.0, 96.0, loose=True))
 
     # Bollards along the quay's edge (0.6 m: a hop), clear of the piers, slipways, mole and
     # crane legs; lamps further back.
