@@ -7,11 +7,11 @@
   "looked_up": 364,
   "drawn": 365,
   "by_tier": {
-   "addon": 64,
-   "default": 300
+   "addon": 85,
+   "default": 279
   },
   "free_by_tier": {
-   "addon": 351,
+   "addon": 349,
    "default": 14
   },
   "nearest_photo": [
@@ -66,10 +66,8 @@
    "concrete/concrete_wall_001b",
    "concrete/concreteceiling003a",
    "concrete/concreteceiling004a",
-   "concrete/concretefloor013b",
    "concrete/concretefloor_bunker02a",
    "concrete/concretewall002c",
-   "concrete/concretewall004a_c17",
    "concrete/concretewall008",
    "concrete/concretewall010a_ssbump",
    "concrete/concretewall023a",
@@ -78,14 +76,11 @@
    "concrete/concretewall044a",
    "concrete/concretewall059f",
    "concrete/concretewall064b",
-   "concrete/concretewall071b",
-   "concrete/concretewall075b",
+   "concrete/concretewall075a",
    "concrete/concretewall075g",
    "concrete/concretewall_bunker07a",
    "concrete/concretewall_bunker07d",
    "concrete/crete_wall_c1ac_w2a",
-   "concrete/csrev_concretewall011c",
-   "concrete/docks_concrete_wall_02",
    "concrete/ep2_concretewall01c",
    "concrete/ep2_concretewall01e",
    "concrete/floor6a",
@@ -125,21 +120,14 @@
    "contagion/plaster/plasterwall021c",
    "contagion/trim/cont_traintrim04",
    "contagion/trim/metal_trim",
-   "cs_assault/metalwall001",
-   "cs_assault/metalwall001a",
    "cs_italy/marketwall03",
    "cs_italy/wallpaper03",
    "customtext/gc textures/roofs/roof_ceramic02",
-   "de_cbble/outwall02b",
    "de_cbble/roof_alt/roof_a_damaged_wvt_patch",
-   "de_cbble/wallinterior01",
-   "de_cbble/wallinterior01b",
    "de_dust/marketwall02",
-   "de_dust/residwall02",
    "de_dust/residwall04",
    "de_nuke/hr_nuke/hazard_stripe_001_trim",
    "de_nuke/nukmetwalla",
-   "de_nuke/nukmetwallab",
    "diolator/ceiling6",
    "diolator/morgue_dio",
    "floor/blackcarpet03_dj",
@@ -165,14 +153,12 @@
    "market_exterior_wall_02",
    "market_exterior_wall_06",
    "metal/ceiling_white01",
-   "metal/drainage_floor_02",
    "metal/hr_metal/hr_metal_corrugated_001_orange_cheap",
    "metal/hr_metal/hr_metal_corrugated_001b_blue",
    "metal/hr_metal/hr_metal_corrugated_001b_grey",
    "metal/hr_metal/hr_metal_corrugated_002_dark",
    "metal/hr_metal/hr_metal_corrugated_005",
    "metal/hr_metal/hr_metal_floor_001",
-   "metal/hr_metal/hr_metal_floor_001_dark",
    "metal/hr_metal/hr_metal_floor_001_grey",
    "metal/hr_metal/hr_metal_floor_002",
    "metal/hr_metal/hr_metal_floor_003",
@@ -185,13 +171,9 @@
    "metal/hr_metal/hr_metal_wall_006",
    "metal/hr_metal/rollup_door_001",
    "metal/hr_metal/rollup_door_001_cheap",
-   "metal/ibeam002",
    "metal/metal_corrugated03a",
    "metal/metal_ext_07",
    "metal/metal_floor_trim001",
-   "metal/metal_plate01",
-   "metal/metal_treadplate-ssbump",
-   "metal/metaltruss017a",
    "metal/oldmetal_013",
    "mog_exterior_wall_02",
    "nature/blenddirtleaves04",
@@ -201,12 +183,10 @@
    "plaster/plaster_int_12",
    "plaster/plasterwall044b",
    "plaster/plasterwall_007",
-   "plaster/plasterwallpaper001a",
    "plaster/urban_plasterwall_05b",
    "plaster/wallpaper002b",
    "props/roof_concrete",
    "realworldtextures2/wall/wallpaper_50",
-   "rev_ceiling_01",
    "rev_ceiling_02",
    "silenthill/shhospitalstairsalt",
    "silenthilltextures/st_a_wall13",
@@ -214,7 +194,6 @@
    "silenthilltextures/tc_a_unique07",
    "silenthilltextures/tc_a_unique08",
    "silenthilltextures/tc_a_wall02",
-   "silenthilltextures/uw_ceiling02",
    "silenthilltextures/uw_ceiling03",
    "silenthilltextures/uw_door01",
    "silenthilltextures/uw_floor04",
@@ -231,7 +210,6 @@
    "tile/tilefloor001a",
    "tile/tilefloor_bm_01a",
    "tile/tilewall009g",
-   "tools/toolswhite",
    "vanderagsn/asphalt/asphalt_02c_gen2",
    "vanderagsn/asphalt/asphalt_02c_gen3",
    "vanderagsn/carpet/expos_carpet_01_blue",
@@ -246,7 +224,6 @@
    "vanderagsn/ground/pi_groundw_ss",
    "vanderagsn/marble/marble_017c",
    "vanderagsn/marble/marble_017j",
-   "vanderagsn/metal/c_expos_metal_factory_01b",
    "vanderagsn/metal/hr_metal_corrugated_001s",
    "vanderagsn/monastery/expos_sm_monastery_bricks_01a",
    "vanderagsn/port/c_expos_rust_metal_tan_09b",
@@ -269,15 +246,14 @@
    "vanderagsn/terrain/expos_terrain_main_reserve_blend_grass_asphalt",
    "vanderagsn/tiles/tiles_04c",
    "vanderagsn/walls/concretewall075a_expo",
+   "vanderagsn/water/water_underground_s",
    "vehicle/metaltraindam001a",
    "wood/barn01",
    "wood/cabinets01",
    "wood/cabinets02",
    "wood/cabinets_side01",
    "wood/clapboard01",
-   "wood/ep2_woodfloor02",
    "wood/houseceiling02",
-   "wood/milwall012",
    "wood/white01",
    "wood/wood_int_07",
    "wood/woodbeam001",
@@ -286,17 +262,17 @@
    "wood/woodsiding_ext_a02",
    "wood/woodwall028a_nobump",
    "z-o-m-b-i-e/metro_2033/wall/wall_l17_church_04",
-   "z-o-m-b-i-e/stalker/crete/crete_beton_3",
    "z-o-m-b-i-e/stalker/floor/floor_tile_02",
    "z-o-m-b-i-e/stalker/grnd/grnd_dirt_dust_02"
   ]
  },
  "models": {
-  "looked_up": 1509,
+  "looked_up": 1584,
   "by_tier": {
-   "category": 367,
-   "default": 826,
-   "parts": 284,
+   "category": 383,
+   "default": 846,
+   "detail": 55,
+   "parts": 268,
    "skybox": 32
   }
  },
@@ -330,17 +306,17 @@
   "findings": {
    "class_unsupported": 4,
    "input_unimplemented": 2,
-   "volume_parented": 2
+   "volume_follows": 2
   },
   "severity": {
    "class_unsupported": "unsupported",
    "input_unimplemented": "unsupported",
-   "volume_parented": "unsupported"
+   "volume_follows": "handled"
   },
   "classes": {
-   "approximated": 13,
-   "ignored": 6,
-   "implemented": 34
+   "approximated": 7,
+   "ignored": 5,
+   "implemented": 41
   }
  },
  "lists": {
@@ -372,9 +348,7 @@
    "class_unsupported:phys_thruster (approximated)",
    "class_unsupported:point_message (approximated)",
    "input_unimplemented:env_physexplosion.Explode",
-   "input_unimplemented:phys_thruster.Activate",
-   "volume_parented:trigger_hurt#6521 -> c_expos_1st_train",
-   "volume_parented:trigger_hurt#6554 -> c_expos_2nd_train"
+   "input_unimplemented:phys_thruster.Activate"
   ]
  },
  "counts": {
@@ -387,6 +361,13 @@
   "links_unresolved": 1,
   "inputs_unimplemented": 2,
   "surfaces_opaque": 0,
-  "gameplay_lost": 8
+  "gameplay_lost": 6
+ },
+ "prop_fit": {
+  "unmeasured": 4807,
+  "rescaled": 981,
+  "fits": 1121,
+  "boxed": 175,
+  "fitted_in": 136
  }
 }
