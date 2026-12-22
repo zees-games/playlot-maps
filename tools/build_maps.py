@@ -1011,19 +1011,25 @@ def warehouse():
 def canyon():
     size, rim, half_gap = 220.0, 20.0, 20.0
     wall_h = rim + 4.0
-    rock, mesa = "#9c6b45", "#b8875a"
+    rock = "#9c6b45"
     # The river is a channel 10 m wide cut down the canyon's middle, wall to wall: the floor is
     # 4 m thick so the channel has sides, and its two ends are under the outer walls.
     river = (-5.0, 5.0, -size / 2 + 1.0, size / 2 - 1.0)
     boxes = slab_with_holes(-size / 2, size / 2, -size / 2, size / 2, 0.0, 4.0, [river], "#7a6548", "dirt")
-    boxes += walls(size, wall_h, colour=rock, material="rock")
+    # The cliffs are banded as rock is: the outer walls and the mesas are stacked layers of the
+    # same footprint, so the bands change what is seen and nothing that is walked on.
+    strata = [(0.0, 3.0, "#7d4a34"), (3.0, 6.5, "#a8653f"), (6.5, 8.0, "#d9ae80"), (8.0, 12.5, "#94523a"),
+              (12.5, 14.0, "#cf9a66"), (14.0, 18.5, "#a2653f"), (18.5, rim, "#b8875a")]
+    for y0, y1, band in strata + [(rim, wall_h, "#8a5238")]:
+        boxes += walls(size, y1 - y0, top_y=y0, colour=band, material="rock")
     declared = wall_tops(size, wall_h, "the outer walls, 24 m up: 4 m over the mesas")
     props = []
 
     # Two mesas, the canyon 40 m wide between them, a river down its middle.
     mesa_w = size / 2.0 - half_gap
     for side in (-1, 1):
-        boxes.append(box((side * (half_gap + mesa_w / 2.0), rim / 2.0, 0), (mesa_w, rim, size), mesa, material="rock"))
+        for y0, y1, band in strata:
+            boxes.append(box((side * (half_gap + mesa_w / 2.0), (y0 + y1) / 2.0, 0), (mesa_w, y1 - y0, size), band, material="rock"))
     # The river: water to 0.15 m under the floor, over a sand bed that is shallow at both ends
     # (0.55 m of water, waded, and 0.7 m up to the floor, a jump) and 2.85 m deep for 100 m in the
     # middle, under the road bridge and the broken bridge, so a buggy that misses the jump lands in
@@ -1034,13 +1040,17 @@ def canyon():
     boxes.append(mat("sand", (0, (-4.0 + shallow) / 2, (rz0 + s0) / 2), (rx1 - rx0, shallow + 4.0, s0 - rz0)))
     boxes.append(mat("sand", (0, (-4.0 + deep) / 2, (s0 + s1) / 2), (rx1 - rx0, deep + 4.0, s1 - s0)))
     boxes.append(mat("sand", (0, (-4.0 + shallow) / 2, (s1 + rz1) / 2), (rx1 - rx0, shallow + 4.0, rz1 - s1)))
-    boxes += pit_steps("z", s0, 1, rx0, rx1, shallow, deep, "rock")
-    boxes += pit_steps("z", s1, -1, rx0, rx1, shallow, deep, "rock")
+    boxes += pit_steps("z", s0, 1, rx0, rx1, shallow, deep, "rock", "#a98962")
+    boxes += pit_steps("z", s1, -1, rx0, rx1, shallow, deep, "rock", "#a98962")
     boxes.append(mat("water", (0, (deep + surface) / 2, 0), (rx1 - rx0, surface - deep, rz1 - rz0)))
     # A ramp down each canyon wall, flush against it, 60 m long (18 degrees): the west one from
     # the floor at z 80 up to the rim at z 20, the east one from z -80 up to z -20.
     boxes.append(ramp_z(-half_gap + 3.0, 80.0, 0.0, 20.0, rim, 6.0, rock, material="rock"))
     boxes.append(ramp_z(half_gap - 3.0, -80.0, 0.0, -20.0, rim, 6.0, rock, material="rock"))
+    # A landing at the head of each, level with the rim: without it the ramp ends at a 20 m drop
+    # and a walker or a buggy has to turn off it sideways at the very last metre.
+    for side, z_top in ((-1, 20.0), (1, -20.0)):
+        boxes.append(box((side * (half_gap - 3.0), rim - 0.4, z_top + side * 4.0), (6.0, 0.8, 8.0), rock, material="rock"))
 
     # The crossings. A road bridge at z 0; a 1.2 m balance beam at z -60; and at z 60 a broken
     # bridge, its west half rising 3 m to a lip 12 m short of the east half: a jump for a buggy.
@@ -1054,8 +1064,23 @@ def canyon():
     # Rocks on the mesas, a metre high (a jump climbs them), and the props: boulders on the
     # rim one push from the edge, barrels on the broken bridge's stubs, buggies on both sides,
     # and balls in the riverbed.
-    for at in ((-40, 30), (-55, -45), (-80, 10), (45, -30), (70, 50), (35, 80)):
-        boxes.append(box((at[0], rim + 0.5, at[1]), (4.0, 1.0, 3.0), rock, material="rock"))
+    for k, at in enumerate(((-40, 30), (-55, -45), (-80, 10), (45, -30), (70, 50), (35, 80))):
+        lean = 1.0 if k % 2 else -1.0
+        boxes.append(box((at[0], rim + 0.5, at[1]), (4.0 + k % 3, 1.0, 3.0 + k % 2), rock, material="rock"))
+        boxes.append(box((at[0] + lean, rim + 1.5, at[1]), (2.0, 1.0, 2.0), "#a8653f", material="rock"))
+    # Fallen rock on the canyon floor, a jump high.
+    for x, z, w, d in ((-13.0, -72.0, 4.0, 3.0), (10.0, -45.0, 3.0, 4.0), (-14.0, 4.0, 3.0, 3.0), (13.0, 30.0, 4.0, 3.0), (12.0, 84.0, 5.0, 3.0)):
+        boxes.append(box((x, 0.5, z), (w, 1.0, d), "#8d5a3e", material="rock"))
+    # Buttes on the mesas, standing well over the outer walls: what the flat tops are seen
+    # against, and cover for a fight. Each is (x, z, width, depth, height) in three tiers.
+    for x, z, w, d, h in ((62.0, -22.0, 14.0, 12.0, 13.0), (84.0, 30.0, 16.0, 14.0, 17.0), (52.0, 56.0, 10.0, 10.0, 9.0),
+                          (50.0, -80.0, 14.0, 12.0, 11.0), (-84.0, -40.0, 16.0, 12.0, 15.0), (-78.0, 42.0, 12.0, 12.0, 10.0),
+                          (-58.0, -84.0, 14.0, 12.0, 12.0)):
+        tiers = ((0.0, 0.45, 1.0, "#94523a"), (0.45, 0.6, 0.72, "#d9ae80"), (0.6, 1.0, 0.55, "#a2653f"))
+        for y0, y1, k, band in tiers:
+            boxes.append(box((x, rim + h * (y0 + y1) / 2.0, z), (w * k, h * (y1 - y0), d * k), band, material="rock"))
+        declared.append({"min": [x - w / 2.0, rim + 1.5, z - d / 2.0], "max": [x + w / 2.0, rim + h + 1.0, z + d / 2.0],
+                         "why": "a butte's ledges and top, above a jump"})
     for z in (-30.0, -10.0, 30.0):
         props.append(prop("boulder", -half_gap - 2.5, rim, z, loose=True))
         props.append(prop("boulder", half_gap + 2.5, rim, z + 15.0, loose=True))
@@ -1073,7 +1098,7 @@ def canyon():
         boxes.append(bush(at[0], at[1], rim, 3.5, 2.0))
     return doc("pgc_canyon", "Canyon",
                "Two mesas either side of a 40 m canyon: a road bridge, a balance beam, a broken bridge to jump in a buggy, ramps down the walls, and boulders to push in.",
-               (-60.0, rim + 1.0, 0.0), -90.0, boxes, declared, props=props)
+               (-31.0, rim + 1.0, 10.0), -90.0, boxes, declared, props=props)
 
 
 # --- Harbour ---------------------------------------------------------------------------------
