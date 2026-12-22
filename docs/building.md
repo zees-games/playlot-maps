@@ -47,11 +47,23 @@ Each map's `toys` are gs-props' toy placements (`{toy, at, yaw, links?}`), which
 
 ## Delivery
 
-A client builds the map too, so this is a **`dependencies`** pack, not `server_dependencies`: every client fetches it in the same content sync as the game. Both ends then add `<mount prefix>/maps`: the server from the game manager's dependency keys (`PlaylotModule._add_delivered_maps`), the client from `GSClientLink.content_extra` (`PlaylotClient`). gs-server-deploy has `content/playground_maps/pack.json` (`tmc/playground_maps`, excluding `tools` and `.github`) (the pack and its id keep the old Playlot name until it is republished) and `content/playlot/game.yml` names it under `dependencies`. The release workflow builds the pack from a `v*` tag.
+A client builds the map too, so this is a **`dependencies`** pack, not `server_dependencies`: every client fetches it in the same content sync as the game. Both ends then add `<mount prefix>/maps`: the server from the game manager's dependency keys (`PlaylotModule._add_delivered_maps`), the client from `GSClientLink.content_extra` (`PlaylotClient`). What that sync brings is only what no download group names; see [Download groups](#download-groups). gs-server-deploy has `content/playground_maps/pack.json` (`tmc/playground_maps`, excluding `tools` and `.github`) (the pack and its id keep the old Playlot name until it is republished) and `content/playlot/game.yml` names it under `dependencies`. The release workflow builds the pack from a `v*` tag.
+
+## Download groups
+
+`tools/build_groups.py` writes `groups.json` (gs-cloud reads it at publish and tags the manifest) and `listing.json`. Run it after a map or a store changes; CI runs `--check`. Before it, every player who joined a Playlot server got the whole pack, 1.5 GB, 1.2 GB of that the raw stores.
+
+| Files | Group | Fetched |
+|---|---|---|
+| `provides.json`, `listing.json`, the documents with no world | none | on join (0.5 MB) |
+| A converted map's document and world pack | the map id | when that map is loaded (0.2 to 49 MB) |
+| The store sets and models that map draws | `<map id>-art` | when the map's store slices cannot be had |
+
+Playlot lists the converted maps from `provides.json` and `listing.json` (`game/playlot_pack_maps.gd`), since their documents are not there yet. A Playlot older than that lists only the small maps of a pack with groups, so release the game first.
 
 ## Store slices
 
-A converted world (`maps/world/<pack>/<id>.json`) draws library models and PBR sets that live in `maps/world/.stores/` (`licence.model_store`, `licence.pbr_store`). That folder is hidden, so no pack ever carries it: a web client drew every library model as a box or a lollipop tree and every PBR set as its 64 px fallback (nightly `playlot-store-slices`, 2026-11-16). The art ships the way zombie-zone-maps ships it, as gs-cloud **store slices**:
+A converted world (`maps/world/<pack>/<id>.json`) draws library models and PBR sets that live in `maps/world/.stores/` (`licence.model_store`, `licence.pbr_store`). The art ships the way zombie-zone-maps ships it, as gs-cloud **store slices**:
 
 - `tools/ship_store.sh` runs gs-map-convert's `bsp.py storepack` over every world `tools/store_worlds.py` lists (`SHIP_IDS="pgc_fork ..."` for some): it builds the slices (VRAM-compressed, maps that draw the same items share a `store-shared-<hash>` slice), publishes them into `.stores/dist` and stamps each manifest with `licence.store_pack` (`{id, version, shared}`). It needs the engine and memory: `../gpu.sh py --stage ../gs-cloud -- bash tools/ship_store.sh`. Commit the stamped manifests.
 - With `STORE_SITE` and `STORE_TOKEN_FILE` (a creator token of gamemann) it then uploads the slices dependencies first (`tools/upload_store.py`), skipping what `STORE_ORIGIN` already serves. Dev: `STORE_SITE=https://tmcdev.net STORE_ORIGIN=https://dev.dotgames.org`. The production upload is the owner's.

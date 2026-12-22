@@ -24,6 +24,7 @@ jobs:
               with:
                   python-version: '3.12'
             - run: python3 tools/build_maps.py --check
+            - run: python3 tools/build_groups.py --check
             - run: python3 tools/build_provides.py --check
               env:
                   GS_MAP_CONVERT_PATH: gs-map-convert-src

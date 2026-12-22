@@ -1,0 +1,77 @@
+{
+ "pgc_asheville": {
+  "author": "VanderAGSN",
+  "tier": 1,
+  "source_map": "rp_asheville.bsp"
+ },
+ "pgc_balkans": {
+  "author": "Lg",
+  "tier": 1,
+  "source_map": "gm_balkans.bsp"
+ },
+ "pgc_bigisland": {
+  "author": "Comrade Stinger and Hiyu",
+  "tier": 1,
+  "source_map": "gm_bigisland.bsp"
+ },
+ "pgc_boreas": {
+  "author": "Blueberry_pie",
+  "tier": 1,
+  "source_map": "gm_boreas.bsp"
+ },
+ "pgc_deadcity": {
+  "author": "NuclearGhost",
+  "tier": 1,
+  "source_map": "rp_deadcity.bsp"
+ },
+ "pgc_fork": {
+  "author": "Blueberry_pie",
+  "tier": 1,
+  "source_map": "gm_fork.bsp"
+ },
+ "pgc_mallparking": {
+  "author": "bean",
+  "tier": 1,
+  "source_map": "gm_mallparking.bsp"
+ },
+ "pgc_mountain_resort": {
+  "author": "prvec",
+  "tier": 1,
+  "source_map": "gm_mountainresort.bsp"
+ },
+ "pgc_rooftops": {
+  "author": "youmenow1",
+  "tier": 1,
+  "source_map": "ttt_rooftops_2016_v1.bsp"
+ },
+ "pgc_shambles": {
+  "author": "Fartomaticatron",
+  "tier": 1,
+  "source_map": "gm_shambles.bsp"
+ },
+ "pgc_smallbase": {
+  "author": "Rouglead",
+  "tier": 1,
+  "source_map": "gm_smallbase.bsp"
+ },
+ "pgc_southside": {
+  "author": "Fishke",
+  "tier": 1,
+  "source_map": "rp_southside.bsp"
+ },
+ "pgc_valley": {
+  "author": "SuspiciouslyAwesome (Tim Richter)",
+  "tier": 1,
+  "source_map": "gm_valley.bsp"
+ },
+ "pgc_vyten": {
+  "author": "Raxten",
+  "tier": 1,
+  "source_map": "gm_vyten.bsp"
+ },
+ "pgc_york": {
+  "author": "MergasTroll",
+  "tier": 1,
+  "source_map": "gm_york.bsp"
+ }
+}
