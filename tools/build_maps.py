@@ -726,23 +726,41 @@ def islands():
         tops.append(8.0 + i * 5.0)
     for i, (c, top) in enumerate(zip(centres, tops)):
         boxes.append(box((c[0], top - thick / 2.0, c[1]), (2 * half, thick, 2 * half), ISLAND_COLOURS[i], material="grass"))
+        # Rock hanging under it, so it reads as a piece of ground and not a floating tile. The
+        # first island is too low for the second layer: it would leave no headroom beneath.
+        base = top - thick
+        boxes.append(mat("rock", (c[0], base - 1.0, c[1]), (14.0, 2.0, 14.0)))
+        if i:
+            boxes.append(mat("rock", (c[0], base - 2.75, c[1]), (8.0, 1.5, 8.0)))
 
-    def link(i, j, width, colour, material=None):
+    def link(i, j, width, colour, material=None, landing=None):
         ci, cj = centres[i], centres[j]
         dx, dz = cj[0] - ci[0], cj[1] - ci[1]
         n = math.hypot(dx, dz)
         d = (dx / n, dz / n)
         a = _edge(ci, d, half)
         b = _edge(cj, (-d[0], -d[1]), half)
-        return bridge((a[0], tops[i], a[1]), (b[0], tops[j], b[1]), width, colour, material=material)
+        # A slab meets a square island at a slant: ending it on the edge left one corner short
+        # of the island (a notch to fall through) and ran the other one inside it. So the slope
+        # stops clear of both islands and a flat landing of its width joins each end on.
+        off = width / 2.0 * min(abs(d[0]), abs(d[1])) / max(abs(d[0]), abs(d[1]))
+        out = []
+        if off > 0.01:
+            yaw = math.degrees(math.atan2(d[0], d[1]))
+            for end, top in ((a, tops[i]), (b, tops[j])):
+                out.append(box((end[0], top - 0.26, end[1]), (width, 0.5, 2 * off), None, (0, 1, 0, yaw),
+                               landing or material))
+        a = (a[0] + d[0] * off, a[1] + d[1] * off)
+        b = (b[0] - d[0] * off, b[1] - d[1] * off)
+        return out + [bridge((a[0], tops[i], a[1]), (b[0], tops[j], b[1]), width, colour, material=material)]
 
     # Bridges up the ring, 5 m a step: a gentle walk, 4 m wide and no rails, in wood.
     for i in range(5):
-        boxes.append(link(i, i + 1, 4.0, None, "wood"))
+        boxes += link(i, i + 1, 4.0, None, "wood")
     # And the slide: from the top island straight back down to the first, 25 m in 32, about
-    # 38 degrees. Ice since 2026-10-07, so it is a slide for a player as well as a prop: it was
+    # 41 degrees. Ice since 2026-10-07, so it is a slide for a player as well as a prop: it was
     # walkable, just, and the bridges are the way up.
-    boxes.append(link(5, 0, 6.0, None, "ice"))
+    boxes += link(5, 0, 6.0, None, "ice", landing="rock")
     # From the ground up to the first island.
     c0 = centres[0]
     boxes.append(ramp_z(c0[0], c0[1] - half - 36.0, 0.0, c0[1] - half, tops[0], 5.0, None, material="wood"))
@@ -774,6 +792,16 @@ def islands():
     # Bushes on four of the islands.
     for i in (0, 1, 2, 4):
         boxes.append(bush(centres[i][0] + 5.0, centres[i][1] - 5.0, tops[i]))
+    # Trees and low rocks on the plain round the ring, which was bare to the walls: something to
+    # steer by from up there, and to build round down here.
+    for at in ((-88, -18), (-94, -72), (-72, 82), (-18, 94), (16, -90), (86, -88), (92, 22), (78, 78),
+               (74, -34), (-78, 16)):
+        trunk, dcl = tree(at[0], at[1], height=3.5, canopy=4.0)
+        boxes += trunk
+        declared += dcl
+    for x, z in ((-84, -38), (-30, -82), (28, 86), (84, 48), (-66, 66), (70, -72)):
+        boxes.append(mat("rock", (x, 0.4, z), (3.6, 0.8, 2.4)))
+        boxes.append(mat("rock", (x + 2.5, 0.2, z + 1.4), (1.6, 0.4, 1.6)))
     return doc("pgc_islands", "Sky Islands",
                "Six islands climbing a ring on bridges, a slide from the top one back to the first, and nothing between you and the ground.",
                (c0[0], 1, c0[1] - half - 40.0), 180.0, boxes, declared, props=props)
