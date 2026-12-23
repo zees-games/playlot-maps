@@ -1493,6 +1493,15 @@ def obstacle():
         b, dcl = tree(at[0], at[1])
         boxes += b
         declared += dcl
+    # A broken tree line along the walls and a few in the empty east half: from the start the
+    # field read as bare grass to a grey wall. All 5 m or more off a wall and clear of the course.
+    line = ((-45, -72), (-20, -74), (5, -70), (30, -73), (72, -72), (-72, 72), (-40, 73), (-15, 70),
+            (40, 72), (68, 70), (73, -45), (70, -18), (74, 34), (71, 56), (-73, -30), (-71, 28),
+            (42, 26), (26, -30), (50, -48))
+    for i, at in enumerate(line):
+        b, dcl = tree(at[0], at[1], height=(3.0, 4.0, 3.4)[i % 3], canopy=(3.6, 3.2, 4.4, 4.0)[i % 4])
+        boxes += b
+        declared += dcl
     for k in range(3):
         props.append(prop("crate", tx + 1.5 - k * 1.05, top, tz + 1.0, loose=True))
     props.append(prop("ball", tx - 2.0, top, tz + 2.0, loose=True, tint="#e0702a"))
