@@ -333,7 +333,9 @@ def plots():
     # thick so the hole has sides, and steps across its whole west edge are the way out.
     pond = (57.0, 75.0, 57.0, 75.0)
     boxes = slab_with_holes(-size / 2, size / 2, -size / 2, size / 2, 0.0, 3.5, [pond], material="grass")
-    boxes += walls(size, wall_h, material="concrete")
+    # A pale warm grey of their own: the "platform" default is purple, and bare concrete is
+    # slate in the sky light on a face this tall.
+    boxes += walls(size, wall_h, colour="#d2ccc0", material="concrete")
     # The spawn plaza in the middle, and eight plots round it on a 40 m pitch: 26 m of pad
     # each, 14 m of path between. A pad is 0.2 m: a step, not a climb.
     boxes.append(box((0, 0.1, 0), (20, 0.2, 20), "start", material="concrete"))
@@ -352,6 +354,10 @@ def plots():
             n += 1
     # A viewing deck in the north-west corner, 4 m up, and a 20-degree ramp onto it.
     boxes.append(mat("wood", (-66, 3.75, -66), (10, 0.5, 10)))
+    # A post under each corner, flush with the deck's edges and clear of the ramp.
+    for px in (-70.75, -61.25):
+        for pz in (-70.75, -61.25):
+            boxes.append(mat("wood", (px, 1.75, pz), (0.5, 3.5, 0.5)))
     boxes.append(ramp_z(-66, -50.0, 0.0, -61.0, 4.0, 6, None, material="wood"))
     # Two trampolines on the plaza, and the pond: water 2.2 m deep over a sand bed, its surface
     # 0.3 m under the grass, with bushes beside it.

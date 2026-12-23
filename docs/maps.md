@@ -6,7 +6,7 @@ The player's jump, which every gap and step here is sized against: 4.75 m level,
 
 ## `pgc_plots`: Build Plots
 
-A 160 m walled plate: a spawn plaza in the middle, eight 26 m plots on a 40 m pitch round it, each a 0.2 m pad (a step) with a 2 m claim pad on the path in front of it, and a viewing deck 4 m up in the north-west corner on a 20-degree ramp. Claiming is drawn, not implemented. The plots are eight grounds to build on (concrete, wood, sand, snow, ice, metal, dirt, rubber) on grass; the plaza is concrete with two trampolines and a supply depot of loose planks, panels, crates and a barrel. A pond in the south-east corner: a hole 18 m square in 3.5 m of ground, water 2.2 m deep over sand, steps across its west edge.
+A 160 m walled plate: a spawn plaza in the middle, eight 26 m plots on a 40 m pitch round it, each a 0.2 m pad (a step) with a 2 m claim pad on the path in front of it, and a viewing deck 4 m up in the north-west corner on four posts, with a 20-degree ramp. Claiming is drawn, not implemented. The plots are eight grounds to build on (concrete, wood, sand, snow, ice, metal, dirt, rubber) on grass; the plaza is concrete with two trampolines and a supply depot of loose planks, panels, crates and a barrel. A pond in the south-east corner: a hole 18 m square in 3.5 m of ground, water 2.2 m deep over sand, steps across its west edge.
 
 ## `pgc_quarry`: Quarry
 
