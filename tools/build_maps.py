@@ -1607,6 +1607,9 @@ def nature():
         boxes.append(mat("rock", (fx, frim / 2, fz + side * (fd / 2 + 0.5)), (fw, frim, 1.0)))
     boxes.append(mat("water", (fx, (0.1 + frim - 0.15) / 2, fz), (fw, frim - 0.25, fd)))
     boxes.append(mat("thin_ice", (fx, frim - 0.1, fz), (fw, 0.1, fd)))
+    # The way out after going through: a surface jump tops out 0.3 m under the water, so the 2 m rim
+    # could not be climbed. A ledge under the ice along the south side, waded and jumped from.
+    boxes.append(mat("rock", (fx, 0.575, fz + fd / 2 - 0.75), (fw, 1.15, 1.5)))
     boxes.append(ramp_z(fx, fz + fd / 2 + 1.0 + 10.0, 0.0, fz + fd / 2 + 1.0, frim, 4.0, "#8a7a62"))
     tx = fx + fw / 2 + 1.0 + 1.5
     boxes.append(mat("wood", (tx, 2.5, fz), (3.0, 5.0, 3.0)))
