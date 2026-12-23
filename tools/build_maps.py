@@ -398,7 +398,7 @@ def quarry():
     floor_y, b_y = -12.0, -6.0
     # The pit floor is dirt, 4 m thick, with a flooded sump cut into its south-east corner: a hole
     # 3 m deep against two terrace walls, water to 0.3 m under the floor, and steps across its
-    # whole west edge as the way out (a swimmer also climbs the 0.3 m edge anywhere).
+    # whole west edge as the only way out (a jump from the water tops out under the surface).
     sump = (6.0, 30.0, -30.0, -6.0)
     boxes += slab_with_holes(-70.0, 70.0, -70.0, 70.0, floor_y, 4.0, [sump], "#5a4e42", "dirt")
     # The rim (top y 0), a frame from 50 to 70 out.
@@ -444,7 +444,7 @@ def quarry():
                          "why": "a boulder's top, 2.5 m up: a climb nobody makes"})
     sx0, sx1, sz0, sz1 = sump
     boxes.append(mat("mud", ((sx0 + sx1) / 2, sump_bed - 0.5, (sz0 + sz1) / 2), (sx1 - sx0, 1.0, sz1 - sz0)))
-    boxes += pit_steps("x", sx0, 1, sz0, sz1, floor_y, sump_bed, "rock")
+    boxes += pit_steps("x", sx0, 1, sz0, sz1, floor_y, sump_bed, "rock", colour=terrace)
     boxes.append(mat("water", ((sx0 + sx1) / 2, (sump_bed + floor_y - 0.3) / 2, (sz0 + sz1) / 2), (sx1 - sx0, 2.7, sz1 - sz0)))
     # A mud patch on the pit floor by the north ramp's foot: a slog, 0.1 m (a step).
     boxes.append(mat("mud", (8, floor_y + 0.05, 20), (12, 0.1, 10)))

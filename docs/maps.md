@@ -10,7 +10,7 @@ A 160 m walled plate: a spawn plaza in the middle, eight 26 m plots on a 40 m pi
 
 ## `pgc_quarry`: Quarry
 
-A pit in two terraces (rim at 0, terrace at -6, floor at -12) with 6 m ramps between each level on the north and south sides, offset so the way down is a walk round. Rails across the pit floor and the north terrace (0.15 m, a step), a cart on the pit rails (1.0 m, a climb), three climbable ore piles and two 2.5 m boulders nobody climbs; three more boulders on the north rim one push from the edge. A blasting hut on the west terrace whose door is wired to a lever outside. A flooded sump in the pit floor's south-east corner: 24 m square and 3 m deep against two terrace walls, water to 0.3 m under the floor over mud, steps across its west edge, the corner boulder standing on the bed so it breaks the surface at 2.5 m.
+A pit in two terraces (rim at 0, terrace at -6, floor at -12) with 6 m ramps between each level on the north and south sides, offset so the way down is a walk round. Rails across the pit floor and the north terrace (0.15 m, a step), a cart on the pit rails (1.0 m, a climb), three climbable ore piles and two 2.5 m boulders nobody climbs; three more boulders on the north rim one push from the edge. A blasting hut on the west terrace whose door is wired to a lever outside. A flooded sump in the pit floor's south-east corner: 24 m square and 3 m deep against two terrace walls, water to 0.3 m under the floor over mud, steps across its west edge in the terraces' rock (the only way out: a jump from the water does not reach the floor), the corner boulder standing on the bed so it breaks the surface at 2.5 m.
 
 ## `pgc_slopes`: Slide Hill
 
