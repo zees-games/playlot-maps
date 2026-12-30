@@ -1,3 +1,5 @@
+<p align="right"><a href="../README.md">← Back to README</a></p>
+
 # Building a map
 
 How a document is written, what its boxes may be made of, what it may carry, and how it reaches a player. The format itself is game-playlot's: [maps.md](../../game-playlot/docs/maps.md#custom-maps-are-documents).

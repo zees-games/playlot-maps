@@ -1,3 +1,5 @@
+<p align="right"><a href="../README.md">← Back to README</a></p>
+
 # History
 
 What building these maps found, in the shapes worth recognising again. Most were found by game-playlot's survey (`headless_playlot`), its `tools/map_props.gd`, or a render.

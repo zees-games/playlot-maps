@@ -1,3 +1,5 @@
+<p align="right"><a href="../README.md">← Back to README</a></p>
+
 # The maps
 
 What each map is for and the measurements its layout depends on. Every one has materials and props; dimensions that a jump, a slide or the survey depends on are kept, because changing them changes what is reachable.
